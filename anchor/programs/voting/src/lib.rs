@@ -2,7 +2,7 @@
 
 use anchor_lang::prelude::*;
 
-declare_id!("FqzkXZdwYjurnUKetJCAvaUw5WAqbwzU6gZEwydeEfqS");
+declare_id!("6q3nUFFbZRadE1Dy28jkQn3yNMxagaLRZ2EWq8u3TP58");
 
 #[program]
 pub mod voting {
@@ -52,9 +52,11 @@ pub mod voting {
 #[derive(Accounts)]
 #[instruction(candidate_name: String, poll_id: u64)]
 pub struct Vote<'info>{
+    #[account(mut)]
     pub signer: Signer<'info>,
     
     #[account(
+        mut,
         seeds = [poll_id.to_le_bytes().as_ref()],
         bump,
     )]

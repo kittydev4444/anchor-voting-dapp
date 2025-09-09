@@ -7,12 +7,14 @@ import { Voting } from '../target/types/voting';
 
 // Add this import for ProgramTestContext from anchor-bankrun
 
-const votingAddress = new PublicKey('FqzkXZdwYjurnUKetJCAvaUw5WAqbwzU6gZEwydeEfqS');
+const votingAddress = new PublicKey('6q3nUFFbZRadE1Dy28jkQn3yNMxagaLRZ2EWq8u3TP58');
 
 describe('Voting', () => {
   let context;
   let provider: BankrunProvider;
-  let votingProgram: anchor.Program<Voting>;
+  let votingProgram: Program<Voting>;
+  // anchor.setProvider(anchor.AnchorProvider.env());
+  // let votingProgram = anchor.workspace.Voting as Program<Voting>;
 
   beforeAll(async () => {
     context = await startAnchor('', [{ name: 'voting', programId: votingAddress }], []);

@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/voting.json`.
  */
 export type Voting = {
-  "address": "FqzkXZdwYjurnUKetJCAvaUw5WAqbwzU6gZEwydeEfqS",
+  "address": "6q3nUFFbZRadE1Dy28jkQn3yNMxagaLRZ2EWq8u3TP58",
   "metadata": {
     "name": "voting",
     "version": "0.1.0",
@@ -144,10 +144,12 @@ export type Voting = {
       "accounts": [
         {
           "name": "signer",
+          "writable": true,
           "signer": true
         },
         {
           "name": "poll",
+          "writable": true,
           "pda": {
             "seeds": [
               {
