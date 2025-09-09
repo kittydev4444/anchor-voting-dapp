@@ -29,20 +29,54 @@ pub mod voting {
         _poll_id: u64,
     ) -> Result<()>{
         let candidate = &mut ctx.accounts.candidate;
+        let poll = &mut ctx.accounts.poll;
+        poll.candidate_amount += 1; // increment candidate amount in the poll
         candidate.candidate_name = candidate_name;
         candidate.candidate_votes = 0;
+        Ok(())
+    }
+
+    pub fn vote(
+        ctx: Context<Vote>,
+        _candidate_name: String,
+        _poll_id: u64
+    ) -> Result<()>{
+        let candidate = &mut ctx.accounts.candidate;
+        candidate.candidate_votes += 1;
+        msg!("Voted for candidate {}", candidate.candidate_name);
+        msg!("Votes: {}", candidate.candidate_votes);
         Ok(())
     }
 }
 
 #[derive(Accounts)]
 #[instruction(candidate_name: String, poll_id: u64)]
+pub struct Vote<'info>{
+    pub signer: Signer<'info>,
+    
+    #[account(
+        seeds = [poll_id.to_le_bytes().as_ref()],
+        bump,
+    )]
+    pub poll: Account<'info, Poll>, // existing poll account
+
+    #[account(
+        mut, // we will modify the candidate account to increment votes
+        seeds = [poll_id.to_le_bytes().as_ref(), candidate_name.as_bytes()],
+        bump,
+    )]
+    pub candidate: Account<'info, Candidate>, // existing candidate account to vote for
+}
+
+#[derive(Accounts)]
+#[instruction(candidate_name: String, poll_id: u64)]
 pub struct InitializeCandidate<'info>{
-        #[account(mut)]
+    #[account(mut)]
     pub signer: Signer<'info>, 
 
     #[account(
-        seeds = [poll_id.to_le_bytes().as_ref()], // reference the poll by its ID
+        mut, // we will modify the poll account to increment candidate amount
+        seeds = [poll_id.to_le_bytes().as_ref()], // reference the exist poll by its ID
         bump,
     )]
     pub poll: Account<'info, Poll>, // existing poll account
